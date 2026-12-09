@@ -21,6 +21,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix: ${{ fromJSON(inputs.matrix) }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - run: |
           echo "Log level: $LEVEL"
