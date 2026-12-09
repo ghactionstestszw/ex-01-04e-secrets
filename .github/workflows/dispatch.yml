@@ -11,10 +11,16 @@ on:
       environment:
         description: Target environment
         type: environment
+      matrix:
+        description: Matrix as JSON
+        required: true
+        type: string
 
 jobs:
   log-the-inputs:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix: ${{ fromJSON(inputs.matrix) }}
     steps:
       - run: |
           echo "Log level: $LEVEL"
@@ -22,3 +28,8 @@ jobs:
         env:
           LEVEL: ${{ inputs.logLevel }}
           ENVIRONMENT: ${{ inputs.environment }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Node ${{ matrix.node }} on ${{ matrix.os }}
+        run: node --version
