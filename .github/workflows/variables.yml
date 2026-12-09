@@ -48,9 +48,11 @@ jobs:
 
   environment-variables:
     runs-on: ubuntu-latest
+    environment: test
     steps:
       - name: Use the environment variable
         env:
           ENVIRONMENT_VAR: ${{ vars.ENVIRONMENT_VAR }}
         run: |
           echo "Environment variable: $ENVIRONMENT_VAR"
+          echo "vars.REPOSITORY_VAR in environment job: ${{ vars.REPOSITORY_VAR }}"
