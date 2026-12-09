@@ -1,0 +1,56 @@
+name: variables
+
+on:
+  workflow_dispatch:
+
+env:
+  cat_name: "Fluffy"
+  WORKFLOW_VAR: "workflow value"
+
+jobs:
+  display-variables:
+    name: ${{ vars.REPOSITORY_VAR }}
+    runs-on: ubuntu-latest
+    env:
+      JOB_VAR: "job value"
+    steps:
+      - name: Use variables 1
+        env:
+          REPOSITORY_VAR: ${{ vars.REPOSITORY_VAR }}
+          ORGANIZATION_VAR: ${{ vars.ORGANIZATION_VAR }}
+          STEP_VAR: "step value"
+        run: |
+          echo "Repository variable: $REPOSITORY_VAR"
+          echo "Organization variable: $ORGANIZATION_VAR"
+          echo "Alice has a cat named $cat_name"
+          echo "Should be variable in workflow scope: $WORKFLOW_VAR"
+          echo "Should be variable in job scope: $JOB_VAR"
+          echo "Should be variable in step scope: $STEP_VAR"
+
+      - name: Use variables 2
+        run: |
+          echo "Alice has a cat named ${{ env.cat_name }}"
+          echo "Should be variable in workflow scope: $WORKFLOW_VAR"
+          echo "Should be variable in job scope: $JOB_VAR"
+          echo "Should NOT be variable in step scope: $STEP_VAR"
+
+      - name: All env
+        run: env | sort
+
+  display-variables2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Use variables in display-variables2
+        run: |
+          echo "Should be variable in workflow scope: $WORKFLOW_VAR"
+          echo "Should NOT be variable in job scope: $JOB_VAR"
+          echo "Should NOT be variable in step scope: $STEP_VAR"
+
+  environment-variables:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Use the environment variable
+        env:
+          ENVIRONMENT_VAR: ${{ vars.ENVIRONMENT_VAR }}
+        run: |
+          echo "Environment variable: $ENVIRONMENT_VAR"
